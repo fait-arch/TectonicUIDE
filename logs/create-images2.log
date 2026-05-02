@@ -1,0 +1,105 @@
+2026-05-02 02:06:37,316 [INFO]: Creating images for all scenario machines.
+Continue? [y/N]: 2026-05-02 02:06:47,056 [INFO]: Destroying scenario base images...
+2026-05-02 02:06:47,065 [INFO]: Creating scenario base images...
+Traceback (most recent call last):
+  File "/home/fait-arch/.tectonic/bin/tectonic", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/fait-arch/.tectonic/lib/python3.13/site-packages/tectonic/cli.py", line 904, in main
+    tectonic.main(obj=obj)
+    ~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/fait-arch/.tectonic/lib/python3.13/site-packages/click/core.py", line 1435, in main
+    rv = self.invoke(ctx)
+  File "/home/fait-arch/.tectonic/lib/python3.13/site-packages/click/core.py", line 1902, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/fait-arch/.tectonic/lib/python3.13/site-packages/click/core.py", line 1298, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fait-arch/.tectonic/lib/python3.13/site-packages/click/core.py", line 853, in invoke
+    return callback(*args, **kwargs)
+  File "/home/fait-arch/.tectonic/lib/python3.13/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/fait-arch/.tectonic/lib/python3.13/site-packages/tectonic/cli.py", line 576, in create_images
+    ctx.obj["core"].create_instances_images(scenario_guests)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/fait-arch/.tectonic/lib/python3.13/site-packages/tectonic/core.py", line 105, in create_instances_images
+    self.packer.create_instance_image(guests)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/fait-arch/.tectonic/lib/python3.13/site-packages/tectonic/packer.py", line 79, in create_instance_image
+    self._invoke_packer(self.INSTANCES_PACKER_MODULE, self._get_instance_variables(guests))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fait-arch/.tectonic/lib/python3.13/site-packages/tectonic/packer.py", line 70, in _invoke_packer
+    raise PackerException(f"Packer build returned an error:\n{stdout.decode()}")
+tectonic.packer.PackerException: Packer build returned an error:
+1777705612,,ui,say,==> libvirt.victim: Preparing volumes...
+1777705612,,ui,say,==> libvirt.victim: Preparing volume tectonic/packer-d7qq52jm5hoocc787j8g-cloudinit
+1777705612,,ui,say,==> libvirt.victim: Assembling CloudInit image tectonic/packer-d7qq52jm5hoocc787j8g-cloudinit
+1777705612,,ui,say,==> libvirt.victim: Creating CD disk...
+1777705612,,ui,say,==> libvirt.attacker: Preparing volumes...
+1777705612,,ui,say,==> libvirt.attacker: Preparing volume tectonic/packer-d7qq52bm5hooboibs8i0-cloudinit
+1777705612,,ui,say,==> libvirt.attacker: Assembling CloudInit image tectonic/packer-d7qq52bm5hooboibs8i0-cloudinit
+1777705612,,ui,say,==> libvirt.attacker: Creating CD disk...
+1777705612,,ui,say,==> libvirt.victim: xorriso 1.5.6 : RockRidge filesystem manipulator%!(PACKER_COMMA) libburnia project.
+1777705612,,ui,say,==> libvirt.victim: Drive current: -outdev 'stdio:/tmp/packer1076493940.iso'
+1777705612,,ui,say,==> libvirt.victim: Media current: stdio file%!(PACKER_COMMA) overwriteable
+1777705612,,ui,say,==> libvirt.victim: Media status : is blank
+1777705612,,ui,say,==> libvirt.victim: Media summary: 0 sessions%!(PACKER_COMMA) 0 data blocks%!(PACKER_COMMA) 0 data%!(PACKER_COMMA) 7570m free
+1777705612,,ui,say,==> libvirt.victim: xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
+1777705612,,ui,say,==> libvirt.victim: Added to ISO image: directory '/'='/tmp/packer_to_cdrom1458694834'
+1777705612,,ui,say,==> libvirt.victim: xorriso : UPDATE :       2 files added in 1 seconds
+1777705612,,ui,say,==> libvirt.victim: xorriso : UPDATE :       2 files added in 1 seconds
+1777705612,,ui,say,==> libvirt.attacker: xorriso 1.5.6 : RockRidge filesystem manipulator%!(PACKER_COMMA) libburnia project.
+1777705612,,ui,say,==> libvirt.attacker: Drive current: -outdev 'stdio:/tmp/packer3631205829.iso'
+1777705612,,ui,say,==> libvirt.attacker: Media current: stdio file%!(PACKER_COMMA) overwriteable
+1777705612,,ui,say,==> libvirt.attacker: Media status : is blank
+1777705612,,ui,say,==> libvirt.attacker: Media summary: 0 sessions%!(PACKER_COMMA) 0 data blocks%!(PACKER_COMMA) 0 data%!(PACKER_COMMA) 7569m free
+1777705612,,ui,say,==> libvirt.attacker: xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
+1777705612,,ui,say,==> libvirt.attacker: Added to ISO image: directory '/'='/tmp/packer_to_cdrom517268462'
+1777705612,,ui,say,==> libvirt.attacker: xorriso : UPDATE :       2 files added in 1 seconds
+1777705612,,ui,say,==> libvirt.attacker: xorriso : UPDATE :       2 files added in 1 seconds
+1777705612,,ui,say,==> libvirt.victim: ISO image produced: 185 sectors
+1777705612,,ui,say,==> libvirt.victim: Written to medium : 185 sectors at LBA 0
+1777705612,,ui,say,==> libvirt.victim: Writing to 'stdio:/tmp/packer1076493940.iso' completed successfully.
+1777705612,,ui,say,==> libvirt.victim: Done copying paths from CD_dirs
+1777705612,,ui,say,==> libvirt.attacker: ISO image produced: 185 sectors
+1777705612,,ui,say,==> libvirt.attacker: Written to medium : 185 sectors at LBA 0
+1777705612,,ui,say,==> libvirt.attacker: Writing to 'stdio:/tmp/packer3631205829.iso' completed successfully.
+1777705612,,ui,say,==> libvirt.attacker: Done copying paths from CD_dirs
+1777705612,,ui,say,==> libvirt.victim: Preparing volume tectonic/tectonicuide-passwordcracking2024-victim
+1777705612,,ui,say,==> libvirt.victim: Retrieving tectonic/tectonicuide-passwordcracking2024-victim
+1777705612,,ui,say,==> libvirt.victim: Trying https://cloud-images.ubuntu.com/releases/22.04/release-20230616/ubuntu-22.04-server-cloudimg-amd64.img
+1777705612,,ui,say,==> libvirt.victim: Trying https://cloud-images.ubuntu.com/releases/22.04/release-20230616/ubuntu-22.04-server-cloudimg-amd64.img?checksum=fe102bfb3d3d917d31068dd9a4bd8fcaeb1f529edda86783f8524fdc1477ee29
+1777705612,,ui,say,==> libvirt.attacker: Preparing volume tectonic/tectonicuide-passwordcracking2024-attacker
+1777705612,,ui,say,==> libvirt.attacker: Retrieving tectonic/tectonicuide-passwordcracking2024-attacker
+1777705612,,ui,say,==> libvirt.attacker: Trying https://cloud-images.ubuntu.com/releases/noble/release-20251213/ubuntu-24.04-server-cloudimg-amd64.img
+1777705612,,ui,say,==> libvirt.attacker: Trying https://cloud-images.ubuntu.com/releases/noble/release-20251213/ubuntu-24.04-server-cloudimg-amd64.img?checksum=2b5f90ffe8180def601c021c874e55d8303e8bcbfc66fee2b94414f43ac5eb1f
+1777705615,,ui,say,==> libvirt.attacker: https://cloud-images.ubuntu.com/releases/noble/release-20251213/ubuntu-24.04-server-cloudimg-amd64.img?checksum=2b5f90ffe8180def601c021c874e55d8303e8bcbfc66fee2b94414f43ac5eb1f => /home/fait-arch/.cache/packer/5e4e8abe5a9a1e36a270cb05b8cd7f99da816073
+1777705616,,ui,say,==> libvirt.victim: https://cloud-images.ubuntu.com/releases/22.04/release-20230616/ubuntu-22.04-server-cloudimg-amd64.img?checksum=fe102bfb3d3d917d31068dd9a4bd8fcaeb1f529edda86783f8524fdc1477ee29 => /home/fait-arch/.cache/packer/2d3dc95f8bea61a05ba3dc3f1d0cc8c3ecddd290
+1777705617,,ui,say,==> libvirt.attacker: Resizing volume tectonic/tectonicuide-passwordcracking2024-attacker to meet capacity 10GiB
+1777705618,,ui,say,==> libvirt.attacker: Sending the domain definition to libvirt
+1777705618,,ui,say,==> libvirt.victim: Resizing volume tectonic/tectonicuide-passwordcracking2024-victim to meet capacity 10GiB
+1777705618,,ui,say,==> libvirt.attacker: Starting the Libvirt domain
+1777705618,,ui,say,==> libvirt.victim: Sending the domain definition to libvirt
+1777705618,,ui,say,==> libvirt.victim: Starting the Libvirt domain
+1777705621,,ui,error,==> libvirt.attacker: DomainCreate.RPC: error interno: process exited while connecting to monitor: 2026-05-02T07:07:00.825508Z qemu-system-x86_64: -blockdev {"driver":"file"%!(PACKER_COMMA)"filename":"/var/lib/tectonic-uide/packer-d7qq52bm5hooboibs8i0-cloudinit"%!(PACKER_COMMA)"node-name":"libvirt-2-storage"%!(PACKER_COMMA)"read-only":true}: Could not open '/var/lib/tectonic-uide/packer-d7qq52bm5hooboibs8i0-cloudinit': Permission denied
+1777705621,,ui,say,==> libvirt.attacker: Undefining the domain...
+1777705621,,ui,say,==> libvirt.attacker: Cleaning up volumes...
+1777705621,,ui,say,==> libvirt.attacker: Cleaning up volume tectonic/packer-d7qq52bm5hooboibs8i0-cloudinit
+1777705621,,ui,say,==> libvirt.attacker: Cleaning up volume tectonic/tectonicuide-passwordcracking2024-attacker
+1777705621,,ui,error,==> libvirt.victim: DomainCreate.RPC: error interno: process exited while connecting to monitor: 2026-05-02T07:07:01.152827Z qemu-system-x86_64: -blockdev {"driver":"file"%!(PACKER_COMMA)"filename":"/var/lib/tectonic-uide/packer-d7qq52jm5hoocc787j8g-cloudinit"%!(PACKER_COMMA)"node-name":"libvirt-2-storage"%!(PACKER_COMMA)"read-only":true}: Could not open '/var/lib/tectonic-uide/packer-d7qq52jm5hoocc787j8g-cloudinit': Permission denied
+1777705621,,ui,say,==> libvirt.victim: Undefining the domain...
+1777705621,,ui,say,==> libvirt.victim: Cleaning up volumes...
+1777705621,,ui,say,==> libvirt.victim: Cleaning up volume tectonic/packer-d7qq52jm5hoocc787j8g-cloudinit
+1777705621,,ui,error,Build 'libvirt.attacker' errored after 9 seconds 353 milliseconds: DomainCreate.RPC: error interno: process exited while connecting to monitor: 2026-05-02T07:07:00.825508Z qemu-system-x86_64: -blockdev {"driver":"file"%!(PACKER_COMMA)"filename":"/var/lib/tectonic-uide/packer-d7qq52bm5hooboibs8i0-cloudinit"%!(PACKER_COMMA)"node-name":"libvirt-2-storage"%!(PACKER_COMMA)"read-only":true}: Could not open '/var/lib/tectonic-uide/packer-d7qq52bm5hooboibs8i0-cloudinit': Permission denied
+1777705621,,ui,say,==> libvirt.victim: Cleaning up volume tectonic/tectonicuide-passwordcracking2024-victim
+1777705622,,ui,error,Build 'libvirt.victim' errored after 9 seconds 616 milliseconds: DomainCreate.RPC: error interno: process exited while connecting to monitor: 2026-05-02T07:07:01.152827Z qemu-system-x86_64: -blockdev {"driver":"file"%!(PACKER_COMMA)"filename":"/var/lib/tectonic-uide/packer-d7qq52jm5hoocc787j8g-cloudinit"%!(PACKER_COMMA)"node-name":"libvirt-2-storage"%!(PACKER_COMMA)"read-only":true}: Could not open '/var/lib/tectonic-uide/packer-d7qq52jm5hoocc787j8g-cloudinit': Permission denied
+1777705622,,ui,say,\n==> Wait completed after 9 seconds 616 milliseconds
+1777705622,,error-count,2
+1777705622,,ui,error,\n==> Some builds didn't complete successfully and had errors:
+1777705622,libvirt.attacker,error,DomainCreate.RPC: error interno: process exited while connecting to monitor: 2026-05-02T07:07:00.825508Z qemu-system-x86_64: -blockdev {"driver":"file"%!(PACKER_COMMA)"filename":"/var/lib/tectonic-uide/packer-d7qq52bm5hooboibs8i0-cloudinit"%!(PACKER_COMMA)"node-name":"libvirt-2-storage"%!(PACKER_COMMA)"read-only":true}: Could not open '/var/lib/tectonic-uide/packer-d7qq52bm5hooboibs8i0-cloudinit': Permission denied
+1777705622,,ui,error,--> libvirt.attacker: DomainCreate.RPC: error interno: process exited while connecting to monitor: 2026-05-02T07:07:00.825508Z qemu-system-x86_64: -blockdev {"driver":"file"%!(PACKER_COMMA)"filename":"/var/lib/tectonic-uide/packer-d7qq52bm5hooboibs8i0-cloudinit"%!(PACKER_COMMA)"node-name":"libvirt-2-storage"%!(PACKER_COMMA)"read-only":true}: Could not open '/var/lib/tectonic-uide/packer-d7qq52bm5hooboibs8i0-cloudinit': Permission denied
+1777705622,libvirt.victim,error,DomainCreate.RPC: error interno: process exited while connecting to monitor: 2026-05-02T07:07:01.152827Z qemu-system-x86_64: -blockdev {"driver":"file"%!(PACKER_COMMA)"filename":"/var/lib/tectonic-uide/packer-d7qq52jm5hoocc787j8g-cloudinit"%!(PACKER_COMMA)"node-name":"libvirt-2-storage"%!(PACKER_COMMA)"read-only":true}: Could not open '/var/lib/tectonic-uide/packer-d7qq52jm5hoocc787j8g-cloudinit': Permission denied
+1777705622,,ui,error,--> libvirt.victim: DomainCreate.RPC: error interno: process exited while connecting to monitor: 2026-05-02T07:07:01.152827Z qemu-system-x86_64: -blockdev {"driver":"file"%!(PACKER_COMMA)"filename":"/var/lib/tectonic-uide/packer-d7qq52jm5hoocc787j8g-cloudinit"%!(PACKER_COMMA)"node-name":"libvirt-2-storage"%!(PACKER_COMMA)"read-only":true}: Could not open '/var/lib/tectonic-uide/packer-d7qq52jm5hoocc787j8g-cloudinit': Permission denied
+1777705622,,ui,say,\n==> Builds finished but no artifacts were created.
+

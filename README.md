@@ -79,7 +79,7 @@ df -h .
 ├── tectonic.local.ini                  # Configuración local de Tectonic
 ├── requirements.txt                    # Dependencias Python (incluye tectonic)
 ├── test/
-│   └── run_test.sh                     # Script de test automatizado completo
+│   └── run.sh                     # Script de test automatizado completo
 │   └── test-cruzado.sh                 # Test de validación del escenario
 ├── scenarios/
 │   └── password_cracking.yml           # Lab edition: parámetros de este despliegue
@@ -158,14 +158,14 @@ echo "tectonic" > requirements.txt
 
 ## Ejecución del test completo (automatizado)
 
-El script `test/run_test.sh` ejecuta **todo el flujo de forma automática**:
+El script `test/run.sh` ejecuta **todo el flujo de forma automática**:
 gestión del entorno, despliegue, test y limpieza final.
 
 ### Ejecutar
 
 ```bash
-chmod +x test/run_test.sh
-./test/run_test.sh
+chmod +x test/run.sh
+./test/run.sh
 ```
 
 ### ¿Qué hace internamente?
@@ -290,7 +290,7 @@ tectonic -c ./tectonic.local.ini ./scenarios/password_cracking.yml destroy
 tectonic -c ./tectonic.local.ini ./scenarios/password_cracking.yml deploy
 
 # Ejecutar test completo automatizado
-./test/run_test.sh
+./test/run.sh
 
 # Ver imágenes Docker disponibles
 docker images | grep -E "elastic|bastion|attacker|victim|tectonic"

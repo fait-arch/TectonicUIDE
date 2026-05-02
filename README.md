@@ -108,50 +108,7 @@ df -h .
 ### 1. Clonar y ubicarse en el proyecto
 
 ```bash
-cd /ruta/a/TectonicUIDE
-```
-
-### 2. Revisar `tectonic.local.ini`
-
-Verifica que estos valores sean correctos para tu entorno:
-
-```ini
-[config]
-platform = docker
-lab_repo_uri = /home/tu-usuario/ruta/a/scenarios  # ← ajustar
-
-[config]
-ssh_public_key_file = ~/.ssh/id_ed25519.pub        # ← debe existir
-
-[elastic]
-version = 9.1.0
-external_port = 5601                               # ← puerto de Kibana
-```
-
-### 3. Revisar `scenarios/password_cracking.yml`
-
-Confirma que Elastic esté habilitado:
-
-```yaml
-elastic_settings:
-  enable: yes    # ← debe ser "yes"
-
-caldera_settings:
-  enable: no
-
-guacamole_settings:
-  enable: no
-
-moodle_settings:
-  enable: no
-```
-
-### 4. Revisar `requirements.txt`
-
-Debe contener el paquete `tectonic`. Si no tienes este archivo, créalo:
-
-```bash
-echo "tectonic" > requirements.txt
+git clone https://github.com/fait-arch/TectonicUIDE.git
 ```
 
 ---
